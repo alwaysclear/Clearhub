@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090f" />
+  <meta name="description" content="Clearhub OS — a personal creative workspace for ideas, learning, projects and exploration." />
+  <title>Clearhub OS</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Clearhub home">
+      <span class="brand-mark">C</span>
+      <span>Clearhub OS</span>
+    </a>
+
+    <nav class="topnav" aria-label="Main navigation">
+      <button class="nav-button active" data-target="home">Home</button>
+      <button class="nav-button" data-target="projects">Projects</button>
+      <button class="nav-button" data-target="learn">Learn</button>
+      <button class="nav-button" data-target="about">About</button>
+    </nav>
+
+    <div class="status">
+      <span id="statusDate"></span>
+      <strong id="statusTime">--:--</strong>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="dock" aria-label="App launcher">
+      <button class="dock-app active" data-app="home" title="Home"><span>⌂</span><small>Home</small></button>
+      <button class="dock-app" data-app="projects" title="Projects"><span>🚀</span><small>Projects</small></button>
+      <button class="dock-app" data-app="notes" title="Notes"><span>📝</span><small>Notes</small></button>
+      <button class="dock-app" data-app="learn" title="Learn"><span>🧠</span><small>Learn</small></button>
+      <button class="dock-app" data-app="gallery" title="Gallery"><span>📷</span><small>Gallery</small></button>
+      <button class="dock-app" data-app="settings" title="Settings"><span>⚙️</span><small>Settings</small></button>
+    </aside>
+
+    <section class="desktop">
+      <section class="view active" id="home">
+        <div class="hero panel">
+          <div>
+            <p class="eyebrow">Your personal creative workspace</p>
+            <h1>Welcome to <span>Clearhub.</span></h1>
+            <p class="hero-copy">
+              A digital home for your ideas, technology projects, psychology,
+              photography, writing, learning and everything you create next.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" data-open="projects">Explore projects</button>
+              <button class="secondary-button" data-open="notes">Write a note</button>
+            </div>
+          </div>
+          <div class="orb-wrap" aria-hidden="true">
+            <div class="orb"></div>
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel clock-card">
+            <p class="eyebrow">Western Sydney</p>
+            <div id="largeTime" class="large-time">--:--</div>
+            <p id="largeDate" class="large-date">Loading date…</p>
+          </article>
+
+          <article class="panel focus-card">
+            <p class="eyebrow">Current focus</p>
+            <h2>Build something real</h2>
+            <p>Use Clearhub as the launchpad for your games, web experiments, learning and creative work.</p>
+            <button class="text-button" data-open="projects">Open project hub →</button>
+          </article>
+
+          <article class="panel idea-card">
+            <p class="eyebrow">Quick idea</p>
+            <textarea id="quickIdea" aria-label="Quick idea" placeholder="Capture an idea before it disappears…"></textarea>
+            <p id="ideaStatus" class="save-status">Saved on this device.</p>
+          </article>
+
+          <article class="panel fact-card">
+            <p class="eyebrow">Thought for today</p>
+            <blockquote id="dailyThought"></blockquote>
+            <button id="newThought" class="text-button">Show another thought →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="projects">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Project launcher</p>
+            <h2>Your projects</h2>
+          </div>
+          <p>These cards are ready to become links to your real browser projects as you build them.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="project-card panel">
+            <div class="card-icon">🧊</div>
+            <div>
+              <span class="tag">Simulation</span>
+              <h3>3D Physics Sandbox</h3>
+              <p>Build, move, rotate, paint and experiment with blocks inside an interactive world.</p>
+            </div>
+            <button class="project-button" disabled>Coming soon</button>
+          </article>
+
+          <article class="project-card panel">
+            <div class="card-icon">🧬</div>
+            <div>
+              <span class="tag">Evolution</span>
+              <h3>Genetic Ecosystem</h3>
+              <p>A living simulation where autonomous creatures evolve traits, behaviours and tribes.</p>
+            </div>
+            <button class="project-button" disabled>Coming soon</button>
+          </article>
+
+          <article class="project-card panel">
+            <div class="card-icon">🤖</div>
+            <div>
+              <span class="tag">AI</span>
+              <h3>Avatar Studio</h3>
+              <p>Create characters, customise their appearance and experiment with voice interaction.</p>
+            </div>
+            <button class="project-button" disabled>Coming soon</button>
+          </article>
+
+          <article class="project-card panel">
+            <div class="card-icon">🎙️</div>
+            <div>
+              <span class="tag">Media</span>
+              <h3>Podcast Studio</h3>
+              <p>Organise topics, scripts and recordings for future videos and audio projects.</p>
+            </div>
+            <button class="project-button" disabled>Coming soon</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="notes">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Private local notes</p>
+            <h2>Notes</h2>
+          </div>
+          <p>Notes are stored in your browser on this device. They are not uploaded anywhere.</p>
+        </div>
+
+        <div class="notes-layout">
+          <article class="panel note-editor">
+            <input id="noteTitle" class="note-title" placeholder="Note title" />
+            <textarea id="noteBody" class="note-body" placeholder="Start writing…"></textarea>
+            <div class="note-actions">
+              <button id="saveNote" class="primary-button">Save note</button>
+              <button id="clearNote" class="secondary-button">Clear</button>
+            </div>
+          </article>
+
+          <aside class="panel saved-notes">
+            <div class="saved-notes-head">
+              <h3>Saved notes</h3>
+              <button id="deleteAllNotes" class="danger-button">Delete all</button>
+            </div>
+            <div id="notesList" class="notes-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="learn">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Curiosity centre</p>
+            <h2>Learn & explore</h2>
+          </div>
+          <p>Short paths into psychology, technology, science, storytelling and human behaviour.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="learning-card panel">
+            <div class="card-icon">🧠</div>
+            <h3>Psychology</h3>
+            <p>Cognitive biases, personality, motivation and the hidden patterns behind everyday behaviour.</p>
+          </article>
+          <article class="learning-card panel">
+            <div class="card-icon">💻</div>
+            <h3>Technology</h3>
+            <p>AI, computers, future interfaces, web development and practical building skills.</p>
+          </article>
+          <article class="learning-card panel">
+            <div class="card-icon">🌌</div>
+            <h3>Science & mystery</h3>
+            <p>Space, advanced technology, unexplained questions and ideas that stretch the imagination.</p>
+          </article>
+          <article class="learning-card panel">
+            <div class="card-icon">✍️</div>
+            <h3>Writing</h3>
+            <p>Stories, scripts, podcast ideas and ways to communicate clearly and memorably.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="gallery">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Visual workspace</p>
+            <h2>Gallery</h2>
+          </div>
+          <p>This starter gallery can later be connected to your photography and video projects.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-tile gradient-one"><span>Photography</span></div>
+          <div class="gallery-tile gradient-two"><span>Film ideas</span></div>
+          <div class="gallery-tile gradient-three"><span>Digital art</span></div>
+          <div class="gallery-tile gradient-four"><span>Wallpapers</span></div>
+          <div class="gallery-tile gradient-five"><span>Experiments</span></div>
+          <div class="gallery-tile gradient-six"><span>Future work</span></div>
+        </div>
+      </section>
+
+      <section class="view" id="settings">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Personalise</p>
+            <h2>Settings</h2>
+          </div>
+          <p>Choose the strength of the visual effects and reset locally stored Clearhub data.</p>
+        </div>
+
+        <div class="settings-grid">
+          <article class="panel setting-card">
+            <div>
+              <h3>Reduced motion</h3>
+              <p>Turn off most background and interface animation.</p>
+            </div>
+            <label class="switch">
+              <input id="motionToggle" type="checkbox" />
+              <span></span>
+            </label>
+          </article>
+
+          <article class="panel setting-card">
+            <div>
+              <h3>Compact dock</h3>
+              <p>Use a smaller dock with less space between apps.</p>
+            </div>
+            <label class="switch">
+              <input id="compactToggle" type="checkbox" />
+              <span></span>
+            </label>
+          </article>
+
+          <article class="panel setting-card">
+            <div>
+              <h3>Reset Clearhub data</h3>
+              <p>Delete notes, quick ideas and saved settings from this browser.</p>
+            </div>
+            <button id="resetData" class="danger-button">Reset data</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="about">
+        <article class="panel about-panel">
+          <p class="eyebrow">About Clearhub</p>
+          <h2>A place where ideas become real.</h2>
+          <p>
+            Clearhub OS is a personal web workspace built to grow over time.
+            Future versions can add live projects, positive news, a reading tracker,
+            gallery uploads, goals, browser games and AI-powered tools.
+          </p>
+          <div class="version">Version 1.0</div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Clearhub</span>
+    <span>Create. Learn. Explore.</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
